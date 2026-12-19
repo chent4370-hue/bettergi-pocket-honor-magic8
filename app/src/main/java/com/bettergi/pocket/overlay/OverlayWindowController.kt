@@ -782,7 +782,7 @@ class OverlayWindowController(
 
     /**
      * 把日志条里的内容直接放进剪贴板。手机上分享文件再转存很麻烦，
-     * 直接复制成文本就能自己粘贴发到飞书/豆包。
+     * 直接复制成文本就能自己粘贴发给别人。
      */
     private fun copyLogToClipboard() {
         val snapshot = ArrayList<LogLine>()
