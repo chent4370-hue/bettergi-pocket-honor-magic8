@@ -8,7 +8,7 @@
 
 ## 下载
 
-到本仓库的 [Releases](https://github.com/chent4370-hue/bettergi-pocket-honor-magic8/releases) 页面下载 `bettergi-pocket-full-适配HONOR-v3.19-debug.apk`（仅 arm64）。
+到本仓库的 [Releases](https://github.com/chent4370-hue/bettergi-pocket-honor-magic8/releases) 页面下载 `bettergi-pocket-honor-magic8-v3.19-debug.apk`（约 257 MB，仅 arm64）。
 
 ## 这版改了什么（相对官方 v1.0.2）
 
