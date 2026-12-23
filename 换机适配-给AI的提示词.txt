@@ -1,0 +1,52 @@
+我手上有一个第三方修改的安卓工具（BetterGI Pocket 改版，原神自动跑图 / 自动剧情），
+它是在荣耀 Magic8（屏幕 2760×1256）上适配过的，直接装到我的手机上会有两个问题：
+右侧按钮点击落点偏、飞行状态识别失效。请你帮我在我的手机上重新适配，并编译出一个能装的 APK。
+
+【下载】
+- 现成 APK（约 257MB）：https://github.com/chent4370-hue/bettergi-pocket-honor-magic8/releases/download/v3.19/bettergi-pocket-honor-magic8-v3.19-debug.apk
+- 完整源码（GitHub，含 适配指南.md、改动清单.md、tools/measure_right_inset.py）：https://github.com/chent4370-hue/bettergi-pocket-honor-magic8
+  （克隆或下载 zip：https://github.com/chent4370-hue/bettergi-pocket-honor-magic8/archive/refs/heads/main.zip）
+  （源码不含 app/src/main/assets/pathing/Map/，按第 4 步从 APK 里提）
+
+【我的手机】
+- 型号：
+- 屏幕分辨率（横屏 长边×短边，如 2712×1220）：
+- 安卓版本：
+- 是否 root / 是否用无线 ADB：
+
+【你按这个流程做】
+1. 先让我装包里的现成 APK，进游戏主界面（站着的战斗界面，不要开菜单、不要开大地图）截一张原分辨率横屏图发你；
+   同时把悬浮窗日志里 "HUD 标定 s=... 左边距=... 右边距=..." 那一行发你。
+2. 你量出攻击、跳跃、冲刺、战技四个按钮的圆心坐标，用 源码/tools/measure_right_inset.py 算出 rightInset，
+   填进 源码/app/src/main/java/com/bettergi/pocket/recognition/area/DeviceHudProfile.kt 的 MEASURED 表
+   （照着荣耀那一行再加一行，荣耀那行原样保留）。
+3. 用同一张截图重裁四张按钮模板：hud_jump_up / hud_sprint / hud_skill / hud_attack。
+   以按钮圆心为中心裁 180×180 像素，再按 1/s 放大（s 取自第 1 步日志），
+   替换 源码/app/src/main/assets/recognition/Pathing/ 下的同名文件。四张必须来自同一张地面截图。
+4. 补地图底图：源码为控制体积删掉了 app/src/main/assets/pathing/Map/（198MB）。
+   从 APK 里提即可：unzip 包.apk 'assets/pathing/*'，把 assets/pathing 整个拷回源码同路径。
+5. 编译：./gradlew :app:assembleDebug -PincludePathing=true
+   环境版本必须对：JDK 21、Android SDK platform 36.1、build-tools 35.0.0、
+   NDK 28.2.13676358、CMake 3.22.1、Gradle 9.2.1，只出 arm64-v8a。
+6. 把编好的 APK 发我，并告诉我这次改了哪几个数字、预期效果是什么。
+
+【你必须注意的事（很重要，别自作主张）】
+1. 不要重写功能代码。功能都做好了，只需要改"机型参数一个数字 + 四张模板图"这两处。
+2. 转向速度、自动拾取都是官方原样，禁止"帮我优化"：不要加速度、不要加自适应增益、不要加自动连点拾取。
+3. 飞行只有一个停按条件：识别到飞行状态（冲刺键、战技键、跳跃键都不在，但攻击键还在）。
+   识别不到就继续按，不要加"按几次就停手"的上限——加了会在空中收伞，人直接摔死。
+4. 判飞行的阈值在 源码/pathing/vision/PhoneHud.kt 的 object Threshold：
+   FLY_BUTTON = 0.78（按钮还在不在）、FLY_ANCHOR = 0.55（确认还在主界面）、FLY_SCALES（0.55~0.95 九档）。
+   要调只调这三个，不要改判断顺序。
+5. 源码里 Map/ 底图是删掉的，不是代码坏了；按第 4 步补回来再编译。
+6. 构建失败别让我来回试，缺什么工具一次列清名字和版本号。
+7. 每次出包都说清这版到底改了什么，不要只说"优化了"。
+
+【怎么验收（跑一条带飞行和传送的路线，看日志）】
+- "HUD 标定 s=... 左边距=... 右边距=..." → 标定成功
+- "识别到飞行状态：冲刺/战技/跳跃键都已隐藏，停止按跳跃" → 飞行识别生效，这是唯一停按条件
+- "多选列表：按类型选 TeleportWaypoint 图标 (x, y)" → 传送多选按类型挑对了
+- 四个按钮点下去落点正中、不偏 → 偏移适配成功
+
+如果一直不出现"识别到飞行状态"，说明四张模板和我的手机 UI 不匹配：
+让我在你指定的时机截一张"正在滑翔"的图和一张"站在地面"的图发你，按这两张重裁模板再编译。
