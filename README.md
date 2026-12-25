@@ -1,9 +1,9 @@
-# BetterGI Pocket · 荣耀 Magic8 适配版（第三方修改版）
+# BetterGI Pocket · 荣耀 Magic8 适配版
 
 > ## ⚠️ 原作者：babalae
 > **官方仓库：[github.com/babalae/bettergi-pocket](https://github.com/babalae/bettergi-pocket)**
 >
-> 本项目只是基于官方 v1.0.2 源码做的**第三方适配版**，不是原作者发布，与原作者无关。
+> 本项目基于作者 **babalae** 的官方 v1.0.2 源码做荣耀 Magic8（2760×1256）屏幕适配，非原作者发布，与原作者无关。
 > 原作者的完整说明见 [`README-原作者说明.md`](README-原作者说明.md)。
 
 ## 下载
