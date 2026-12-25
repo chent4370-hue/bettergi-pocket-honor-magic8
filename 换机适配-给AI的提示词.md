@@ -1,6 +1,6 @@
 # BetterGI Pocket 换机适配 · 给 AI 的提示词
 
-> 把下面整段内容原样发给你正在使用的 AI，它按提示词里的 GitHub 链接下载 APK 和源码，帮你适配自己的手机。
+> 把下面整段内容原样发给你正在使用的 AI，它按提示词里的链接下载 APK 和源码，帮你适配自己的手机。
 > 给手机主人看的极简步骤见 [`换机适配-给人看的教程.md`](换机适配-给人看的教程.md)。
 
 ---
@@ -9,11 +9,14 @@
 它是在荣耀 Magic8（屏幕 2760×1256）上适配过的，直接装到我的手机上会有两个问题：
 右侧按钮点击落点偏、飞行状态识别失效。请你帮我在我的手机上重新适配，并编译出一个能装的 APK。
 
-【下载】
-- 现成 APK（约 257MB）：https://github.com/chent4370-hue/bettergi-pocket-honor-magic8/releases/download/v3.19/bettergi-pocket-honor-magic8-v3.19-debug.apk
-- 完整源码（GitHub，含 适配指南.md、改动清单.md、tools/measure_right_inset.py）：https://github.com/chent4370-hue/bettergi-pocket-honor-magic8
-  （克隆或下载 zip：https://github.com/chent4370-hue/bettergi-pocket-honor-magic8/archive/refs/heads/main.zip）
-  （源码不含 app/src/main/assets/pathing/Map/，按第 4 步从 APK 里提）
+【下载】（优先用第 1、2 条飞书链接，国内可直接打开；打不开再用第 3 条 GitHub 备用）
+1. 现成 APK（约 257MB，飞书云盘）：https://my.feishu.cn/file/UlZObhsJZoezIwxSU4McNvN4n5k
+2. 完整源码 zip（飞书云盘，含 适配指南.md、改动清单.md、tools/measure_right_inset.py）：https://my.feishu.cn/file/J5JDboN0aozQOixFHntcW2hvnGg
+   源码不含 app/src/main/assets/pathing/Map/，按第 4 步从 APK 里提
+3. 备用（GitHub，需能正常访问 GitHub）：
+   APK：https://github.com/chent4370-hue/bettergi-pocket-honor-magic8/releases/download/v3.19/bettergi-pocket-honor-magic8-v3.19-debug.apk
+   源码：https://github.com/chent4370-hue/bettergi-pocket-honor-magic8
+   源码 zip：https://github.com/chent4370-hue/bettergi-pocket-honor-magic8/archive/refs/heads/main.zip
 
 【我的手机】
 - 型号：
